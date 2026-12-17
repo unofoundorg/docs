@@ -1,96 +1,48 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "version": 2,
   "name": "Unofound",
-  "description": "Documentation for Unofound: see where AI assistants and Google recommend your brand, who they name instead, and what to fix.",
+  "description": "See where AI assistants and Google recommend your brand, who they name instead, and what to fix.",
   "colors": {
     "primary": "#0A0A0B",
     "light": "#FAFAFA",
     "dark": "#0A0A0B"
   },
-  "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
     "href": "https://unofound.com"
   },
-  "navigation": {
-    "groups": [
-      {
-        "group": "Get started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      },
-      {
-        "group": "AI search",
-        "pages": [
-          "ai-search/ai-visibility",
-          "ai-search/buyer-questions",
-          "ai-search/competitors",
-          "ai-search/ai-traffic"
-        ]
-      },
-      {
-        "group": "Google",
-        "pages": [
-          "google/keywords",
-          "google/website-health"
-        ]
-      },
-      {
-        "group": "Improve",
-        "pages": [
-          "improve/recommendations",
-          "improve/content"
-        ]
-      },
-      {
-        "group": "Connect",
-        "pages": [
-          "integrations/overview",
-          "integrations/alerts",
-          "integrations/mcp"
-        ]
-      },
-      {
-        "group": "API",
-        "pages": [
-          "api/introduction",
-          "api/endpoints"
-        ]
-      },
-      {
-        "group": "Account",
-        "pages": [
-          "account/plans",
-          "account/settings"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Website",
-          "href": "https://unofound.com",
-          "icon": "globe"
-        },
-        {
-          "anchor": "Free tools",
-          "href": "https://unofound.com/tools",
-          "icon": "toolbox"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://unofound.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+  "favicon": "/favicon.svg",
+  "appearance": {
+    "default": "system"
+  },
+  "fonts": {
+    "family": "Inter",
+    "weight": 400
+  },
+  "background": {
+    "color": {
+      "light": "#FBFBFA",
+      "dark": "#121212"
     }
   },
+  "styling": {
+    "codeblocks": {
+      "theme": {
+        "light": "github-light",
+        "dark": "vesper"
+      }
+    }
+  },
+  "icons": {
+    "library": "fontawesome"
+  },
   "navbar": {
+    "background": {
+      "light": "#FBFBFA",
+      "dark": "#121212"
+    },
     "links": [
       {
         "label": "Support",
@@ -107,14 +59,118 @@
       "href": "https://unofound.com/signup"
     }
   },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get Started",
+        "icon": "rocket",
+        "groups": [
+          {
+            "group": "Overview",
+            "icon": "compass",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Account",
+            "icon": "user-gear",
+            "pages": [
+              "account/plans",
+              "account/settings"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "AI search",
+            "icon": "wand-magic-sparkles",
+            "pages": [
+              "ai-search/ai-visibility",
+              "ai-search/buyer-questions",
+              "ai-search/competitors",
+              "ai-search/ai-traffic"
+            ]
+          },
+          {
+            "group": "Google",
+            "icon": "magnifying-glass",
+            "pages": [
+              "google/keywords",
+              "google/website-health"
+            ]
+          },
+          {
+            "group": "Improve",
+            "icon": "lightbulb",
+            "pages": [
+              "improve/recommendations",
+              "improve/content"
+            ]
+          },
+          {
+            "group": "Connect",
+            "icon": "plug",
+            "pages": [
+              "integrations/overview",
+              "integrations/alerts"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Overview",
+            "icon": "book-open",
+            "pages": [
+              "api/introduction",
+              "api/endpoints"
+            ]
+          },
+          {
+            "group": "AI tools",
+            "icon": "robot",
+            "pages": [
+              "integrations/mcp"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock-rotate-left",
+        "groups": [
+          {
+            "group": "Changelog",
+            "icon": "clock-rotate-left",
+            "pages": [
+              "changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/introduction"
+    }
+  ],
   "contextual": {
     "options": [
       "copy",
       "view",
       "chatgpt",
       "claude",
-      "perplexity",
-      "mcp",
       "cursor",
       "vscode"
     ]
