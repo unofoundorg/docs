@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "maple",
+  "theme": "mint",
   "version": 2,
   "name": "Unofound",
   "description": "Documentation for Unofound: see where AI assistants and Google recommend your brand, who they name instead, and what to fix.",
