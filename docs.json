@@ -2,72 +2,76 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Unofound",
+  "description": "Documentation for Unofound: see where AI assistants and Google recommend your brand, who they name instead, and what to fix.",
   "colors": {
     "primary": "#16A34A",
-    "light": "#07C983",
+    "light": "#22C55E",
     "dark": "#15803D"
   },
   "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://unofound.com"
+  },
   "navigation": {
-    "pages": [
+    "groups": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
+        "group": "Get started",
+        "pages": ["index", "quickstart"]
+      },
+      {
+        "group": "AI search",
+        "pages": ["ai-search/ai-visibility", "ai-search/buyer-questions", "ai-search/competitors", "ai-search/ai-traffic"]
+      },
+      {
+        "group": "Google",
+        "pages": ["google/keywords", "google/website-health"]
+      },
+      {
+        "group": "Improve",
+        "pages": ["improve/recommendations", "improve/content"]
+      },
+      {
+        "group": "Connect",
+        "pages": ["integrations/overview", "integrations/alerts", "integrations/mcp"]
+      },
+      {
+        "group": "API",
+        "pages": ["api/introduction", "api/endpoints"]
+      },
+      {
+        "group": "Account",
+        "pages": ["account/plans", "account/settings"]
       }
     ],
     "global": {
       "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
+        { "anchor": "Website", "href": "https://unofound.com", "icon": "globe" },
+        { "anchor": "Free tools", "href": "https://unofound.com/tools", "icon": "toolbox" },
+        { "anchor": "Blog", "href": "https://unofound.com/blog", "icon": "newspaper" }
       ]
     }
   },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
   "navbar": {
     "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
-      }
+      { "label": "Support", "href": "mailto:hello@unofound.com" },
+      { "label": "Sign in", "href": "https://unofound.com/login" }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Start free",
+      "href": "https://unofound.com/signup"
     }
   },
   "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
+    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/tryunofound",
+      "linkedin": "https://www.linkedin.com/company/unofound/"
     }
   }
 }

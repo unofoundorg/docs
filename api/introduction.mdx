@@ -1,0 +1,52 @@
+---
+title: "API introduction"
+description: "Read your audits, rankings, AI visibility and more over HTTPS, with one key."
+---
+
+The Unofound REST API returns the same data as the app, nothing more and nothing less. Use it to pull your numbers into your own dashboards, reports and tools.
+
+<Note>
+  The API is included on **Pro** and **Agency**.
+</Note>
+
+## Base URL
+
+```text
+https://unofound.com/api/v1
+```
+
+## Authentication
+
+Create a key in **Settings → API keys**, then send it with every request:
+
+```bash
+curl https://unofound.com/api/v1/projects \
+  -H "Authorization: Bearer uno_..."
+```
+
+Keys start with `uno_`. Revoke a key and it stops working at once. A request without a valid key gets `401 Unauthorized`.
+
+<Warning>
+  A key can read and change anything in your workspace. Keep it secret, never put it in a browser or a public repository, and use one key per app.
+</Warning>
+
+## Rate limits
+
+Requests are counted per account, per hour, and shared with the [MCP server](/integrations/mcp):
+
+| Plan | Requests an hour |
+|---|---|
+| Pro | 600 |
+| Agency | 2,000 |
+
+Every response tells you where you stand:
+
+| Header | Meaning |
+|---|---|
+| `X-RateLimit-Limit` | Your hourly budget |
+| `X-RateLimit-Remaining` | Requests left this hour |
+| `X-RateLimit-Reset` | Seconds until the budget resets |
+
+## Responses
+
+Responses are JSON. See [Endpoints](/api/endpoints) for what you can read.

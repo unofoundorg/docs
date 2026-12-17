@@ -1,0 +1,47 @@
+---
+title: "AI traffic"
+description: "Visitors from AI assistants, AI crawlers reading your site, and your clicks from Google's AI answers."
+---
+
+AI traffic brings three views together.
+
+<CardGroup cols={3}>
+  <Card title="AI visitors" icon="user">
+    People who clicked through from ChatGPT, Perplexity, Gemini, Claude and Copilot, from Google Analytics 4.
+  </Card>
+  <Card title="AI crawlers" icon="robot">
+    AI bots reading your pages, from your server logs.
+  </Card>
+  <Card title="Google AI answers" icon="google">
+    Your clicks and impressions from AI Overviews and AI Mode, from Search Console.
+  </Card>
+</CardGroup>
+
+## AI visitors (Google Analytics 4)
+
+Connect GA4 and Unofound shows the visitors who came from AI assistants, the pages they landed on and what they did. See [Integrations](/integrations/overview).
+
+## AI crawlers (server logs)
+
+Unofound recognises 26 AI bots from OpenAI, Perplexity, Anthropic, Google, Apple, Amazon, Meta and more, and tags each visit by purpose: **training**, **search**, or **a user asking right now**. You see which pages each bot reads most.
+
+Send logs from any of these:
+
+- a Vercel log drain
+- a Cloudflare Worker
+- a Next.js middleware snippet
+- any server that can post JSON lines, such as Nginx or Express
+
+<Note>
+  Logs are sent from your host or edge, never from your visitors' browsers. Nothing is added to your pages, and nothing slows your site down.
+</Note>
+
+## Google AI Overviews and AI Mode
+
+Search Console reports how often your pages appear as links in Google's AI answers, and how often people click them. Unofound pulls this in with every sync and shows it next to your normal Google numbers:
+
+- AI clicks, impressions and click rate, with the change from the period before
+- **Share of Google:** how much of your Google visibility now happens inside AI answers
+- the pages, countries and devices behind it
+
+Google reports AI Overviews and AI Mode together, from May 18, 2026, and doesn't give a position for them.

@@ -1,0 +1,32 @@
+---
+title: "Endpoints"
+description: "Everything the app knows, by resource."
+---
+
+Every path starts with `https://unofound.com/api/v1`. Replace `{id}` with a website's id from `GET /projects`.
+
+| Resource | Path | What it returns |
+|---|---|---|
+| Websites | `/projects` | Every website you track, with its brand and competitors |
+| Site audits | `/projects/{id}/audits` | Scores, pages crawled and every issue, with its fix |
+| AI visibility | `/projects/{id}/visibility` | Mention rate, share of voice, competitors and cited sources |
+| Buyer questions | `/projects/{id}/prompts` | The questions you track |
+| Keywords | `/projects/{id}/keywords` | Current and previous Google positions, with ranking pages |
+| Content | `/projects/{id}/content` | Your drafts and published pages |
+| AI traffic | `/projects/{id}/ai-traffic` | Visits from AI assistants and hits from AI crawlers |
+| Search Console | `/projects/{id}/search-console` | Clicks, impressions, top queries and pages |
+| Integrations | `/projects/{id}/integrations` | What's connected for this website |
+| Exports | `/projects/{id}/export/audits` · `/export/visibility` · `/export/keywords` | CSV exports |
+| Alerts | `/alerts` | What changed recently |
+| Usage | `/usage` | How much of your plan you've used this month |
+
+## Example
+
+```bash
+curl https://unofound.com/api/v1/projects/{id}/visibility \
+  -H "Authorization: Bearer uno_..."
+```
+
+<Tip>
+  Start with `GET /projects` to find your website ids, then call the resource you need.
+</Tip>
