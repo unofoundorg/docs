@@ -9,18 +9,6 @@
     "light": "#FAFAFA",
     "dark": "#0A0A0B"
   },
-  "fonts": {
-    "family": "Inter"
-  },
-  "background": {
-    "color": {
-      "light": "#FFFFFF",
-      "dark": "#0B0B0C"
-    }
-  },
-  "appearance": {
-    "default": "light"
-  },
   "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
