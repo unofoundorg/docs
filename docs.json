@@ -1,13 +1,25 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
   "version": 2,
   "name": "Unofound",
   "description": "Documentation for Unofound: see where AI assistants and Google recommend your brand, who they name instead, and what to fix.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#22C55E",
-    "dark": "#15803D"
+    "primary": "#0A0A0B",
+    "light": "#FAFAFA",
+    "dark": "#0A0A0B"
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#0B0B0C"
+    }
+  },
+  "appearance": {
+    "default": "light"
   },
   "favicon": "/favicon.svg",
   "logo": {
@@ -19,45 +31,87 @@
     "groups": [
       {
         "group": "Get started",
-        "pages": ["index", "quickstart"]
+        "pages": [
+          "index",
+          "quickstart"
+        ]
       },
       {
         "group": "AI search",
-        "pages": ["ai-search/ai-visibility", "ai-search/buyer-questions", "ai-search/competitors", "ai-search/ai-traffic"]
+        "pages": [
+          "ai-search/ai-visibility",
+          "ai-search/buyer-questions",
+          "ai-search/competitors",
+          "ai-search/ai-traffic"
+        ]
       },
       {
         "group": "Google",
-        "pages": ["google/keywords", "google/website-health"]
+        "pages": [
+          "google/keywords",
+          "google/website-health"
+        ]
       },
       {
         "group": "Improve",
-        "pages": ["improve/recommendations", "improve/content"]
+        "pages": [
+          "improve/recommendations",
+          "improve/content"
+        ]
       },
       {
         "group": "Connect",
-        "pages": ["integrations/overview", "integrations/alerts", "integrations/mcp"]
+        "pages": [
+          "integrations/overview",
+          "integrations/alerts",
+          "integrations/mcp"
+        ]
       },
       {
         "group": "API",
-        "pages": ["api/introduction", "api/endpoints"]
+        "pages": [
+          "api/introduction",
+          "api/endpoints"
+        ]
       },
       {
         "group": "Account",
-        "pages": ["account/plans", "account/settings"]
+        "pages": [
+          "account/plans",
+          "account/settings"
+        ]
       }
     ],
     "global": {
       "anchors": [
-        { "anchor": "Website", "href": "https://unofound.com", "icon": "globe" },
-        { "anchor": "Free tools", "href": "https://unofound.com/tools", "icon": "toolbox" },
-        { "anchor": "Blog", "href": "https://unofound.com/blog", "icon": "newspaper" }
+        {
+          "anchor": "Website",
+          "href": "https://unofound.com",
+          "icon": "globe"
+        },
+        {
+          "anchor": "Free tools",
+          "href": "https://unofound.com/tools",
+          "icon": "toolbox"
+        },
+        {
+          "anchor": "Blog",
+          "href": "https://unofound.com/blog",
+          "icon": "newspaper"
+        }
       ]
     }
   },
   "navbar": {
     "links": [
-      { "label": "Support", "href": "mailto:hello@unofound.com" },
-      { "label": "Sign in", "href": "https://unofound.com/login" }
+      {
+        "label": "Support",
+        "href": "mailto:hello@unofound.com"
+      },
+      {
+        "label": "Sign in",
+        "href": "https://unofound.com/login"
+      }
     ],
     "primary": {
       "type": "button",
@@ -66,7 +120,16 @@
     }
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
