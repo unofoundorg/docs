@@ -13,7 +13,7 @@ Each integration is connected per website, so a client's data and drafts always 
     Vercel, Cloudflare, Next.js or any server.
   </Card>
   <Card title="Publishing" icon="pen">
-    WordPress and Webflow.
+    WordPress, Webflow and Shopify.
   </Card>
   <Card title="Alerts" icon="bell" href="/integrations/alerts">
     Slack and signed webhooks.
@@ -76,6 +76,28 @@ Needs WordPress 5.6 or newer with the REST API on.
     Paste the token, collection ID and field slug in **Integrations → Webflow** and click **Connect**.
   </Step>
 </Steps>
+
+## Shopify
+
+Drafts become articles on your store's blog, as a hidden draft for review or live.
+
+<Note>
+  You need a store with a blog (**Online Store → Blog posts**) and permission to create a custom app.
+</Note>
+
+<Steps>
+  <Step title="Create a custom app">
+    In Shopify admin, open **Settings → Apps and sales channels → Develop apps** and create an app called `Unofound`.
+  </Step>
+  <Step title="Give it two scopes">
+    Under **Configuration**, turn on the Admin API scopes `read_content` and `write_content`, then **Install app**.
+  </Step>
+  <Step title="Connect">
+    Copy the **Admin API access token** (it starts with `shpat_`, and it's shown once). In **Integrations → Shopify**, enter your `myshopify.com` address and the token, choose draft or published, and click **Connect**.
+  </Step>
+</Steps>
+
+Leave **Blog handle** empty to use your first blog, or type one, like `news`.
 
 ## Zapier and Make
 
