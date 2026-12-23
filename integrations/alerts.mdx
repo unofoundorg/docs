@@ -1,7 +1,19 @@
 ---
-title: "Alerts"
-description: "Hear about the changes that matter, in the app, Slack, a webhook or your inbox."
+title: "Schedules and alerts"
+description: "What Unofound checks on its own, and where it tells you."
 ---
+
+Unofound re-runs your checks on a schedule and tells you when something changes. Open **Schedules and alerts** from your website's settings menu to see when each check last ran and when it runs next.
+
+## Automatic checks
+
+| Check | What it does | Starter | Pro and Agency |
+|---|---|---|---|
+| **AI check** | Your questions, asked to every AI engine you track. | Every 2 weeks | Weekly |
+| **Website audit** | Every page crawled for what blocks Google and AI. | Monthly | Weekly |
+| **Google rankings** | Your tracked keywords, checked on Google. | Daily | Every 2 days |
+
+On Free, every check runs by hand. Automatic checks don't use your manual checks. See [Plans and limits](/account/plans).
 
 ## What triggers an alert
 
@@ -9,15 +21,57 @@ description: "Hear about the changes that matter, in the app, Slack, a webhook o
 - Your **health score** moves by 5 points or more
 - **New errors** appear in a site audit
 - An **AI check** or a **draft** finishes
+- A **competitor's page** changes, on paid plans
+- AI gets **stuck on a page** of your site, or reads it for the **first time**. See [AI activity](/ai-search/ai-activity)
 
 ## Where alerts go
 
-- **In the app**, always
-- **Slack**, in the channel you choose
-- **Webhooks**, signed, to your own endpoint
+<CardGroup cols={3}>
+  <Card title="In the app" icon="bell">
+    Always on. Open the bell in the top bar.
+  </Card>
+  <Card title="Slack" icon="slack">
+    In the channel you choose.
+  </Card>
+  <Card title="Webhooks" icon="plug">
+    Signed, to your own endpoint, Zapier or Make.
+  </Card>
+</CardGroup>
 
-Set this up in [Integrations](/integrations/overview).
+### Connect Slack
+
+<Steps>
+  <Step title="Create a Slack app">
+    Open [api.slack.com/apps](https://api.slack.com/apps), click **Create New App → From scratch**, and pick your workspace.
+  </Step>
+  <Step title="Add a webhook">
+    Open **Incoming Webhooks**, switch it on, click **Add New Webhook to Workspace** and choose your channel, like `#seo`.
+  </Step>
+  <Step title="Paste it in Unofound">
+    Copy the URL (it starts with `https://hooks.slack.com/services/`), paste it in **Integrations → Slack** and click **Connect**. Unofound posts a test message.
+  </Step>
+</Steps>
+
+### Webhooks
+
+Webhooks send signed JSON events to your own endpoint: `alert.created`, `audit.completed`, `visibility.completed` and `digest.weekly`.
+
+1. In **Integrations → Webhooks**, paste your endpoint and pick the events.
+2. Click **Add webhook** and copy the signing secret. It's shown once.
+3. Check the `X-Unofound-Signature` header on each request. It's an HMAC-SHA256 of the body.
+4. Click **Send test**.
 
 ## Weekly summary
 
 Every Monday, an email with your ranking moves, AI visibility changes and new issues. Turn it on or off in **Settings → Notifications**.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Logs" icon="list" href="/website/logs">
+    Every check, audit and ranking move.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations/overview">
+    Everything you can connect.
+  </Card>
+</CardGroup>

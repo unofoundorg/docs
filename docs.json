@@ -66,11 +66,12 @@
         "icon": "rocket",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Get started",
             "icon": "compass",
             "pages": [
               "introduction",
-              "quickstart"
+              "quickstart",
+              "home"
             ]
           },
           {
@@ -78,7 +79,15 @@
             "icon": "user-gear",
             "pages": [
               "account/plans",
+              "account/members",
               "account/settings"
+            ]
+          },
+          {
+            "group": "Help",
+            "icon": "life-ring",
+            "pages": [
+              "troubleshooting"
             ]
           }
         ]
@@ -88,12 +97,19 @@
         "icon": "book-open",
         "groups": [
           {
-            "group": "AI search",
+            "group": "AI answers",
             "icon": "wand-magic-sparkles",
             "pages": [
               "ai-search/ai-visibility",
               "ai-search/buyer-questions",
-              "ai-search/competitors",
+              "ai-search/competitors"
+            ]
+          },
+          {
+            "group": "Your site",
+            "icon": "route",
+            "pages": [
+              "ai-search/ai-activity",
               "ai-search/ai-traffic"
             ]
           },
@@ -114,11 +130,13 @@
             ]
           },
           {
-            "group": "Connect",
-            "icon": "plug",
+            "group": "Website settings",
+            "icon": "sliders",
             "pages": [
+              "website/brand-identity",
               "integrations/overview",
-              "integrations/alerts"
+              "integrations/alerts",
+              "website/logs"
             ]
           }
         ]

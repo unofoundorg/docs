@@ -1,31 +1,94 @@
 ---
 title: "Quickstart"
-description: "Set up your first website and see what AI says about you, in about two minutes."
+description: "Add your website, see what AI says about you, then see what AI reads on your site."
 ---
+
+Add your website, run your first AI check, then connect the data that makes it complete. Part 1 takes about two minutes.
+
+<Note>
+  Before you begin, you need a public website for the brand you want to track. Nothing is installed on it for Part 1.
+</Note>
+
+## Part 1: Your first AI check
 
 <Steps>
   <Step title="Create your account">
     Sign up at [unofound.com/signup](https://unofound.com/signup) with Google or your email. The Free plan needs no card.
   </Step>
   <Step title="Add your website">
-    Type your domain. Unofound reads your homepage and fills in your brand name and what you sell. You can change both. There's no script, plugin or tag to install.
+    Type your domain, like `callwise.com`. Unofound reads your homepage and fills in your brand name and what you sell. Change either if it's wrong.
   </Step>
-  <Step title="Pick your buyer questions">
-    Unofound suggests the questions your buyers ask AI, grouped by intent: best-of lists, comparisons and alternatives. Keep the ones that matter, or add your own.
+  <Step title="Pick your questions">
+    Unofound suggests the questions your buyers ask AI: best-of lists, comparisons and alternatives. Keep the ones that matter, or add your own.
   </Step>
   <Step title="Choose your competitors">
-    Pick from the competitors suggested for your site, or add any brand by its website. Your dashboard compares how often AI names you against each of them.
+    Pick from the competitors suggested for your site, or click **Select all**. Add any other brand by its website.
   </Step>
-  <Step title="Run your first AI check">
-    Unofound asks your questions on the engines your plan includes. Results arrive live, and the first check becomes your dashboard.
+  <Step title="Run the check">
+    Unofound asks your questions on the engines your plan includes. Answers arrive live, and the first check becomes your [Home](/home).
   </Step>
 </Steps>
 
-## Optional, while you wait
+## Part 2: Read your results
 
-- **Connect Google Search Console** to see your real clicks, impressions and AI Overviews data. You can connect it during setup and pick your site without leaving. See [Integrations](/integrations/overview).
-- **Ask about it in Claude.** Copy the MCP URL and connect Claude or Cursor. See [MCP server](/integrations/mcp).
+<Tabs>
+  <Tab title="Visibility">
+    - **Mention rate:** how often AI names you.
+    - **Who AI names instead:** the competitors in the answers you lost.
+    - **Citations:** the sites AI read before it answered.
+
+    See [Visibility](/ai-search/ai-visibility).
+  </Tab>
+  <Tab title="Competitors">
+    - Each competitor's mention rate next to yours.
+    - The questions they win and you don't.
+
+    See [Competitors](/ai-search/competitors).
+  </Tab>
+  <Tab title="Next steps">
+    - A short list of changes, ranked by how much each one moves you.
+    - Start a draft from any of them.
+
+    See [Next steps](/improve/recommendations).
+  </Tab>
+</Tabs>
+
+## Part 3: Connect your data
+
+These take a few minutes each, and you can do them in any order.
+
+<Steps>
+  <Step title="Connect Google">
+    Open **Integrations**, click **Connect Google** and pick your Search Console site and GA4 property. You get real clicks, AI Overviews data and visitors sent by AI. See [Integrations](/integrations/overview).
+  </Step>
+  <Step title="Turn on AI activity">
+    Open **AI activity** and click **Set up**. Add a Vercel log drain, a Cloudflare Worker, Next.js middleware or a request from any server, and see every page AI reads on your site. See [AI activity](/ai-search/ai-activity).
+  </Step>
+  <Step title="Tell Unofound about your business">
+    Open **Brand identity**. Check what you sell, who you sell to and your current goal, and mark your key pages. See [Brand identity](/website/brand-identity).
+  </Step>
+  <Step title="Choose where you hear about changes">
+    Connect Slack or a webhook in **Integrations**. See [Schedules and alerts](/integrations/alerts).
+  </Step>
+</Steps>
 
 <Tip>
-  Not ready to set everything up? Run a free check on any page at [unofound.com/tools/analyze](https://unofound.com/tools/analyze). No account needed.
+  Not ready to sign up? Run a free check of any page at [unofound.com/tools/analyze](https://unofound.com/tools/analyze). No account needed.
 </Tip>
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Questions" icon="comment-dots" href="/ai-search/buyer-questions">
+    Write questions closer to a purchase.
+  </Card>
+  <Card title="AI activity" icon="route" href="/ai-search/ai-activity">
+    See where AI stops reading your site.
+  </Card>
+  <Card title="MCP server" icon="robot" href="/integrations/mcp">
+    Ask Claude or Cursor about your data.
+  </Card>
+  <Card title="Troubleshooting" icon="life-ring" href="/troubleshooting">
+    Fixes for the common problems.
+  </Card>
+</CardGroup>

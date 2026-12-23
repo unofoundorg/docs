@@ -3,49 +3,95 @@ title: "Integrations"
 description: "Connect the tools you already use. Every plan includes every integration."
 ---
 
-Each integration is connected per website, so a client's data and drafts always go to the right place. Open **Integrations** from your website's sidebar.
+Each integration is connected per website, so a client's data and drafts always go to the right place. Open **Integrations** from your website's settings menu.
 
-<CardGroup cols={2}>
-  <Card title="Google Search Console" icon="google">
-    Real clicks, impressions and top queries, plus your clicks from AI Overviews and AI Mode.
+<CardGroup cols={3}>
+  <Card title="Google" icon="google">
+    Search Console and GA4: clicks, AI Overviews and AI visitors.
   </Card>
-  <Card title="Google Analytics 4" icon="chart-simple">
-    Visitors who came from ChatGPT, Perplexity, Gemini, Claude and Copilot.
+  <Card title="AI crawlers" icon="route" href="/ai-search/ai-activity">
+    Vercel, Cloudflare, Next.js or any server.
   </Card>
-  <Card title="WordPress" icon="wordpress">
-    Publish drafts as a draft or a live post.
+  <Card title="Publishing" icon="pen">
+    WordPress and Webflow.
   </Card>
-  <Card title="Webflow" icon="globe">
-    Publish drafts to a CMS collection.
+  <Card title="Alerts" icon="bell" href="/integrations/alerts">
+    Slack and signed webhooks.
   </Card>
-  <Card title="Slack" icon="slack">
-    Alerts and weekly summaries in a channel.
+  <Card title="Automation" icon="bolt">
+    Zapier and Make, through webhooks.
   </Card>
-  <Card title="Webhooks" icon="plug">
-    Signed events, pushed to your own endpoint.
+  <Card title="AI tools" icon="robot" href="/integrations/mcp">
+    Claude, ChatGPT and Cursor, with MCP.
   </Card>
 </CardGroup>
 
 ## Google Search Console and GA4
 
-1. Click **Connect** next to Google and sign in with the Google account that owns your site's data.
-2. Pick your Search Console site and, if you use it, your GA4 property. Unofound picks a matching site for you when it can.
-3. Data syncs right away and then on a schedule.
-
-You can also connect Search Console during setup, without leaving it.
-
 <Note>
-  Reconnecting keeps the site and property you already picked.
+  You need a Google account with access to your site in Search Console, and Viewer access or higher to your GA4 property.
 </Note>
 
-## AI crawler logs
+<Steps>
+  <Step title="Sign in with Google">
+    Click **Connect Google** and sign in with the account that owns your site's data. Access is read-only. Unofound never changes anything in your Google account.
+  </Step>
+  <Step title="Pick your site and property">
+    Choose your Search Console site and, if you use it, your GA4 property. Unofound picks a matching site for you when it can.
+  </Step>
+  <Step title="See your data">
+    Data appears under [Traffic](/ai-search/ai-traffic) within a few minutes, then syncs on a schedule.
+  </Step>
+</Steps>
 
-Send server logs to see which AI bots read your pages. See [AI traffic](/ai-search/ai-traffic) for the supported sources.
+You can also connect Search Console during setup. Reconnecting keeps the site and property you picked.
 
-## WordPress and Webflow
+## AI crawlers
 
-Connect each client's site on its own website in Unofound, then publish drafts from [Content](/improve/content).
+Send your request logs to see what each AI read on your site, and where it stopped. Pick **Vercel**, **Cloudflare**, **Next.js** or **Any server**. See [AI activity](/ai-search/ai-activity) for each one's steps.
 
-## Slack and webhooks
+## WordPress
 
-Choose where [alerts](/integrations/alerts) go: the app, a Slack channel, or a webhook. Webhook requests are signed, so you can check they came from Unofound.
+<Steps>
+  <Step title="Create an application password">
+    In WordPress, open **Users → Profile**, scroll to **Application Passwords**, name it `Unofound` and click **Add New Application Password**.
+  </Step>
+  <Step title="Connect">
+    In **Integrations → WordPress**, enter your site URL, username and the password. Choose whether new posts are drafts or published, and click **Connect**.
+  </Step>
+</Steps>
+
+Needs WordPress 5.6 or newer with the REST API on.
+
+## Webflow
+
+<Steps>
+  <Step title="Create a token">
+    In Webflow, open **Site settings → Apps & integrations → API access** and generate a token with CMS read and write.
+  </Step>
+  <Step title="Find your collection">
+    Copy your blog collection's **Collection ID** and the slug of its rich-text field, like `post-body`.
+  </Step>
+  <Step title="Connect">
+    Paste the token, collection ID and field slug in **Integrations → Webflow** and click **Connect**.
+  </Step>
+</Steps>
+
+## Zapier and Make
+
+Send Unofound events to 6,000+ apps. Create a Zap with **Webhooks by Zapier → Catch Hook**, or a Make scenario with **Webhooks → Custom webhook**, then paste its URL in **Integrations** as a webhook and click **Send test**.
+
+<Note>
+  Webhooks by Zapier needs a paid Zapier plan. Make's free plan works.
+</Note>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="AI activity" icon="route" href="/ai-search/ai-activity">
+    Connect your logs.
+  </Card>
+  <Card title="Schedules and alerts" icon="clock" href="/integrations/alerts">
+    Choose where you hear about changes.
+  </Card>
+</CardGroup>

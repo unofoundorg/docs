@@ -1,0 +1,83 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the problems people hit most, in the words they'd use."
+---
+
+Find what you're seeing, then try the fixes in order. Still stuck? Email [hello@unofound.com](mailto:hello@unofound.com). A real person reads every message.
+
+## Setup
+
+<AccordionGroup>
+  <Accordion title="Unofound couldn't read my website when I added it">
+    - Check the site loads in a private window, without a login.
+    - If a firewall or Cloudflare bot rule blocks unknown visitors, allow it for a minute and try again.
+    - You can still type your brand name and what you sell by hand.
+  </Accordion>
+  <Accordion title="My first AI check is taking a long time">
+    - A first check asks every question on every engine your plan includes. It usually takes a few minutes.
+    - You can leave the page. Results keep arriving, and you get an alert when it's done.
+  </Accordion>
+  <Accordion title="I can't connect Search Console">
+    - Sign in with the Google account that owns the site in Search Console, not just one that can view your website.
+    - The site must be verified in Search Console. Any property type works.
+  </Accordion>
+</AccordionGroup>
+
+## AI answers
+
+<AccordionGroup>
+  <Accordion title="My visibility is zero">
+    - On a new or small brand, this is normal at first. AI names brands it has read about on sites it trusts.
+    - Open **Visibility → Citations** to see which sites AI reads in your category, then work on being mentioned there.
+    - Check **Site health** for AI crawlers blocked in robots.txt.
+  </Accordion>
+  <Accordion title="My numbers changed and I didn't change anything">
+    - AI answers vary from one run to the next. Watch the trend over several checks, not one.
+    - A new competitor, or a change in what AI reads, can move you. Check **Competitors** and **Visibility → History**.
+  </Accordion>
+  <Accordion title="AI names me, but describes me wrong">
+    - Open the answer and look at its sources. AI repeats what those pages say.
+    - Fix your own pages first, then the third-party pages you can influence.
+  </Accordion>
+  <Accordion title="I ran out of AI answers this month">
+    - Manual and automatic checks share your plan's monthly AI answers. See **Settings → Plan and usage**.
+    - On Pro and Agency, add your own OpenRouter key in **Settings → AI key** for unlimited answers.
+  </Accordion>
+</AccordionGroup>
+
+## AI activity
+
+<AccordionGroup>
+  <Accordion title="I set it up but see no visits">
+    - AI bots visit on their own schedule. A small site can wait a day or more.
+    - Send a test request with a `GPTBot` user agent from the **Any server** steps. It should show within a minute.
+    - See [AI activity](/ai-search/ai-activity) for each host's steps.
+  </Accordion>
+  <Accordion title="I see visits but never where AI stopped">
+    - Your source isn't sending the response status. Next.js middleware can't. Use a log drain, a Worker or your server's logs.
+  </Accordion>
+</AccordionGroup>
+
+## Google
+
+<AccordionGroup>
+  <Accordion title="My keyword shows no position">
+    - You don't rank for it in that country yet, or it hasn't been checked. On Free, keywords are checked by hand.
+    - Check the website's main market in **Website settings**.
+  </Accordion>
+  <Accordion title="The site audit found fewer pages than I have">
+    - Each audit reads up to your plan's page limit. See [Plans and limits](/account/plans).
+    - Pages that no link reaches, and pages blocked in robots.txt, aren't found.
+  </Accordion>
+</AccordionGroup>
+
+## Account
+
+<AccordionGroup>
+  <Accordion title="I can't change the plan">
+    - Only the workspace owner can change the plan or billing. Ask them, or see **Settings → Members** for who it is.
+  </Accordion>
+  <Accordion title="My teammate's invite expired">
+    - Invite links work for 7 days. In **Settings → Members**, click **Withdraw**, then invite them again.
+  </Accordion>
+</AccordionGroup>

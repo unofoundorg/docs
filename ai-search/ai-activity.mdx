@@ -1,0 +1,220 @@
+---
+title: "AI activity"
+description: "Every page ChatGPT, Claude, Perplexity and Gemini read on your site, in order, and the exact page where they stopped."
+---
+
+AI activity shows what each AI assistant read on your site. Every visit, page by page, in the order it was read, and the page where it stopped.
+
+<Note>
+  Before you begin, you need access to where your site runs: Vercel, Cloudflare, a Next.js app, or any server that can send a request. Nothing is added to your pages.
+</Note>
+
+## Why it matters
+
+When a buyer asks ChatGPT for a recommendation, the answer is only as good as what ChatGPT could read. If it never reached your pricing page, it can't quote your pricing. If it was turned away at your product page, it describes a competitor instead.
+
+[Visibility](/ai-search/ai-visibility) tells you whether AI named you. AI activity tells you what it read to get there.
+
+## Set up AI activity
+
+<Steps>
+  <Step title="Open the setup">
+    Open **AI activity** in your website's sidebar and click **Set up**. You can also start from **Integrations**, under **AI crawlers**.
+  </Step>
+  <Step title="Pick where your site runs">
+    Choose **Vercel**, **Cloudflare Worker**, **Next.js middleware** or **Any server**. Click **Turn on crawler tracking** to get your private ingest URL.
+  </Step>
+  <Step title="Add the drain or snippet">
+    Follow the steps for your host below. The snippet in the app already has your ingest URL in it.
+  </Step>
+  <Step title="Wait for the first visit">
+    Visits show up within minutes of the next AI reading your site. When the first one arrives, you get an alert.
+  </Step>
+</Steps>
+
+<Tip>
+  Using Cursor, Claude Code or another coding agent? Click **Copy agent prompt** in the setup. It copies one message with your URL and the right snippet, ready to paste into your agent.
+</Tip>
+
+### Connect your host
+
+<Tabs>
+  <Tab title="Vercel">
+    Vercel sends every request to Unofound with a log drain. No code.
+
+    1. In Vercel, open your team's **Settings → Drains** (or your project's **Settings → Log Drains**).
+    2. Click **Add Drain**, choose **Logs**, and pick your project.
+    3. Paste your ingest URL as the endpoint and choose **JSON**.
+    4. Include request logs from **Static**, **Functions** and **Edge**, for **Production**.
+    5. Save. Vercel checks the URL once, and Unofound answers it for you.
+
+    <Note>
+      Log drains need a Vercel Pro or Enterprise plan. On Hobby, use the **Next.js middleware** tab instead.
+    </Note>
+  </Tab>
+  <Tab title="Cloudflare Worker">
+    A small Worker reports each request in the background and serves the page as normal. It sees every request, including cached pages. The free Cloudflare plan works.
+
+    ```js worker.js
+    const INGEST_URL = "YOUR_INGEST_URL"
+
+    export default {
+      async fetch(request, env, ctx) {
+        const url = new URL(request.url)
+        const response = await fetch(request)
+        ctx.waitUntil(
+          fetch(INGEST_URL, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              ua: request.headers.get("user-agent") || "",
+              path: url.pathname + url.search,
+              referer: request.headers.get("referer") || "",
+              ip: request.headers.get("cf-connecting-ip") || "",
+              status: response.status,
+              ts: new Date().toISOString(),
+            }),
+          }).catch(() => {})
+        )
+        return response
+      },
+    }
+    ```
+
+    1. In Cloudflare, go to **Workers & Pages → Create → Worker** and paste the snippet.
+    2. Deploy, then add a route for your site, like `example.com/*`, under the Worker's **Triggers**.
+  </Tab>
+  <Tab title="Next.js">
+    A few lines of middleware, on any host: Vercel, Netlify or your own server. Create `middleware.ts` next to your `app/` or `pages/` folder.
+
+    ```ts middleware.ts
+    import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
+
+    const INGEST_URL = process.env.UNOFOUND_INGEST_URL ?? "YOUR_INGEST_URL"
+
+    export function middleware(request: NextRequest, event: NextFetchEvent) {
+      event.waitUntil(
+        fetch(INGEST_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            ua: request.headers.get("user-agent") ?? "",
+            path: request.nextUrl.pathname + request.nextUrl.search,
+            referer: request.headers.get("referer") ?? "",
+            ip: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "",
+            ts: new Date().toISOString(),
+          }),
+        }).catch(() => {})
+      )
+      return NextResponse.next()
+    }
+
+    export const config = { matcher: ["/((?!_next/|api/|favicon.ico).*)"] }
+    ```
+
+    <Note>
+      Middleware runs before the page is built, so it can't see the response status. You'll see every visit, but not where AI hit an error. For that, use Vercel, Cloudflare or your server's logs.
+    </Note>
+  </Tab>
+  <Tab title="Any server">
+    From Nginx, Apache, Express, Laravel or WordPress, send one JSON object per request after the response, so the status is known. A JSON array or NDJSON works too, up to a few thousand lines per call.
+
+    ```bash
+    curl -X POST YOUR_INGEST_URL \
+      -H "content-type: application/json" \
+      -d '{"ua":"GPTBot/1.1","path":"/pricing","referer":"","ip":"203.0.113.9","status":200,"ts":"2026-12-23T09:20:51.201Z"}'
+    ```
+
+    | Field | What it is |
+    |---|---|
+    | `ua` | The user agent |
+    | `path` | The path with its query string, so links tagged `utm_source=chatgpt.com` count |
+    | `referer` | The referrer, or an empty string |
+    | `ip` | The client IP. Only a salted hash of its network is kept |
+    | `status` | The HTTP status you answered with |
+    | `ts` | The time, in ISO 8601 |
+
+    Send it in the background, so a slow or failed report never slows or breaks your page.
+  </Tab>
+</Tabs>
+
+## A visit, not a hit
+
+Most analytics count requests. Unofound groups them. When the same AI reads your site from the same network, less than 30 minutes apart, that's one visit.
+
+`/` → `/pricing` → `/docs/setup` → `/compare`
+
+For each visit you see which AI it was, what it was doing, how many pages it read and how long it stayed. Unofound recognises 25 AI agents from OpenAI, Anthropic, Perplexity, Google, Apple, Meta and others, and tags each visit by purpose:
+
+- **Training:** reading your site to learn from it.
+- **Search:** building an index for AI search answers.
+- **Someone asked:** fetching a page for a person asking right now.
+
+## Where AI stops
+
+The last page of a visit is the one to watch. Usually a visit just ends. Sometimes it ends because something went wrong.
+
+| Stop | Status | What it usually means |
+|---|---|---|
+| **Blocked** | 401, 403 | Your firewall or CDN turned the AI away, often with a bot rule written before AI search existed. |
+| **Not found** | 404, 410 | The AI followed a link to a page that no longer exists. |
+| **Rate-limited** | 429 | The AI was told to slow down, and left. |
+| **Server error** | 5xx | Your server failed while the AI was reading. |
+
+Each stop comes with the reason and the fix.
+
+## Key pages
+
+Mark your most important pages once, in [Brand identity](/website/brand-identity): pricing, your main service, your comparison pages. AI activity shows which ones AI read in the period, which ones it was blocked from, and which ones it never opened. A page AI never opens can't be quoted in an answer.
+
+## Alerts
+
+You don't have to check a dashboard to find out ChatGPT has been blocked from your pricing page.
+
+- **AI stuck on a page:** when AI stops on the same page with the same error 3 times in one day. Once a day per page.
+- **First AI visit:** when an AI reads your site for the first time.
+
+Alerts go to the app, Slack or a webhook. See [Schedules and alerts](/integrations/alerts).
+
+## History
+
+| Plan | Visits kept |
+|---|---|
+| Free | 7 days |
+| Starter | 30 days |
+| Pro | 90 days |
+| Agency | 1 year |
+
+## Privacy
+
+To group requests into a visit, Unofound needs to know they came from the same place, not where that place is. It keeps a one-way hash of the network, salted with a value that changes every day and is different for every website. The IP address is never stored.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I set it up but see no visits">
+    - AI bots visit on their own schedule. A small site can wait a day or more for its first visit.
+    - Send the test request from the **Any server** tab with a `GPTBot` user agent. It should appear within a minute.
+    - On Vercel, check the drain includes **Production** request logs from Static, Functions and Edge.
+  </Accordion>
+  <Accordion title="Visits show, but never a stop">
+    - Your source may not send the status. Next.js middleware can't see it. Use a log drain, a Worker or your server's logs.
+  </Accordion>
+  <Accordion title="I changed hosts">
+    - Keep the same ingest URL. Pick the new source in the setup and add its snippet. Your history stays.
+  </Accordion>
+  <Accordion title="I think my ingest URL leaked">
+    - Open **Integrations**, pick your source under **AI crawlers**, and click **Rotate URL**. The old URL stops working right away. Update it wherever you used it.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Site health" icon="heart-pulse" href="/google/website-health">
+    Check robots.txt and llms.txt for every AI crawler.
+  </Card>
+  <Card title="Brand identity" icon="fingerprint" href="/website/brand-identity">
+    Mark the key pages AI should read.
+  </Card>
+</CardGroup>
