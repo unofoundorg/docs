@@ -1,0 +1,66 @@
+---
+title: "Shopping"
+description: "Which of your products ChatGPT shows shoppers, and which ones sit beside them."
+tag: "Beta"
+---
+
+People ask ChatGPT what to buy, and it answers with products. Shopping shows which of yours it names, your place among the others, and the stores it sends people to.
+
+## Set it up
+
+<Steps>
+  <Step title="Bring your products">
+    Open **Shopping** and choose where your products are. Each way is explained below.
+  </Step>
+  <Step title="Pick the questions">
+    Unofound suggests what shoppers would ask, based on what you sell. Keep the ones you like, or write your own. They use your [question slots](/ai-search/buyer-questions).
+  </Step>
+  <Step title="Ask ChatGPT">
+    Click **Ask ChatGPT**. Your products are found in every answer.
+  </Step>
+</Steps>
+
+## Ways to bring your products
+
+| Source | What you need | Kept up to date |
+|---|---|---|
+| **Shopify address** | Your store's address. No app to install. It reads your public products. | Every week |
+| **Connected Shopify** | Your [Shopify connection](/integrations/overview) with the `read_products` permission. It reads every active product, with prices. | Every week |
+| **Product feed** | The link you give Google Shopping: XML, CSV or TSV. | Every week |
+| **CSV** | A file up to 4 MB. Only a `name` column is needed. Links, prices, photos and categories help. | When you import again |
+
+Pro holds up to 500 products per website. Colours and sizes of the same product count as one.
+
+## What you see
+
+| Tab | What it shows |
+|---|---|
+| **Overview** | How often your products are named, and how that moved between checks. |
+| **Product cards** | The cards ChatGPT shows with a photo, price and store, and where yours comes in. |
+| **Products** | Each product, how often it's named and its average place. |
+| **Strengths** | What ChatGPT praises products for. |
+| **Stores** | The stores ChatGPT sends people to, for your products and your competitors'. |
+| **Questions** | Each question, and what it was answered with. |
+
+**Product cards** appears once a check finds some. ChatGPT doesn't always show cards: some questions get words only. Questions like "best trail running shoes" show them most often.
+
+## When it's checked
+
+Every week, with your automatic [AI check](/integrations/alerts), when ChatGPT is one of your engines. You can also run it by hand, which uses one of your manual checks.
+
+## Good to know
+
+- Shopping covers ChatGPT while it's in beta.
+- ChatGPT can answer each person differently. Product cards are seen signed out.
+- Nobody can put a product into ChatGPT's answers for you. Shopping shows where you're missing, so you know what to work on.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Questions" icon="comment-dots" href="/ai-search/buyer-questions">
+    Write questions the way shoppers ask them.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations/overview">
+    Connect your Shopify store.
+  </Card>
+</CardGroup>

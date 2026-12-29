@@ -1,6 +1,6 @@
 ---
 title: "Integrations"
-description: "Connect the tools you already use. Every plan includes every integration."
+description: "Connect the tools you already use. All of them are included."
 ---
 
 Each integration is connected per website, so a client's data and drafts always go to the right place. Open **Integrations** from your website's settings menu.
@@ -89,8 +89,8 @@ Drafts become articles on your store's blog, as a hidden draft for review or liv
   <Step title="Create a custom app">
     In Shopify admin, open **Settings → Apps and sales channels → Develop apps** and create an app called `Unofound`.
   </Step>
-  <Step title="Give it two scopes">
-    Under **Configuration**, turn on the Admin API scopes `read_content` and `write_content`, then **Install app**.
+  <Step title="Give it permissions">
+    Under **Configuration**, turn on the Admin API scopes `read_content` and `write_content`. Add `read_products` too if you use [Shopping](/ai-search/shopping). Then click **Install app**.
   </Step>
   <Step title="Connect">
     Copy the **Admin API access token** (it starts with `shpat_`, and it's shown once). In **Integrations → Shopify**, enter your `myshopify.com` address and the token, choose draft or published, and click **Connect**.

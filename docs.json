@@ -55,7 +55,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Start free",
+      "label": "Get started",
       "href": "https://unofound.com/signup"
     }
   },
@@ -102,6 +102,8 @@
             "pages": [
               "ai-search/ai-visibility",
               "ai-search/buyer-questions",
+              "ai-search/brand-tone",
+              "ai-search/shopping",
               "ai-search/competitors"
             ]
           },
