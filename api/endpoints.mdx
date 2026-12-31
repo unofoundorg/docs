@@ -16,7 +16,7 @@ Every path starts with `https://unofound.com/api/v1`. Replace `{id}` with a webs
 | AI traffic | `/projects/{id}/ai-traffic` | Visits from AI assistants and hits from AI crawlers |
 | Search Console | `/projects/{id}/search-console` | Clicks, impressions, top queries and pages |
 | Integrations | `/projects/{id}/integrations` | What's connected for this website |
-| Exports | `/projects/{id}/export/audits` · `/export/visibility` · `/export/keywords` | CSV exports |
+| Exports | `/projects/{id}/export/keywords.csv` · `/projects/{id}/export/audits/{audit}.csv` · `/projects/{id}/export/visibility/{check}.csv` | CSV, or JSON with `?format=json` |
 | Alerts | `/alerts` | What changed recently |
 | Usage | `/usage` | How much of your plan you've used this month |
 
