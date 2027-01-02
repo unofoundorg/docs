@@ -128,7 +128,8 @@
             "icon": "lightbulb",
             "pages": [
               "improve/recommendations",
-              "improve/content"
+              "improve/content",
+              "improve/agents"
             ]
           },
           {
